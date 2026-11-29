@@ -21,8 +21,7 @@ GENERATE_TREEVIEW      = YES
 # The initial public headers are not yet fully annotated. Extract their API
 # declarations now, while keeping undocumented-member warnings quiet until
 # documentation comments are added incrementally.
-EXTRACT_ALL            = NO
-EXTRACT_PRIVATE = NO
+EXTRACT_ALL            = YES
 WARN_IF_UNDOCUMENTED   = YES
 WARN_NO_PARAMDOC       = YES   # also flags functions with undocumented parameters
 WARN_IF_DOC_ERROR      = YES
