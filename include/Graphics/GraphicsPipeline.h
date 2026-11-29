@@ -3,10 +3,13 @@
 namespace GEM{
     class RootSignature;
 
+    /// @brief A class encapsulating loaded shader bytecode
     struct GEM_API ShaderBytecode
     {
         std::vector<std::uint8_t> data;
 
+        /// @brief Gets the loaded bytecode
+        /// @return the DX12 bytecode object
         D3D12_SHADER_BYTECODE GetBytecode() const noexcept
         {
             return{
@@ -15,6 +18,8 @@ namespace GEM{
             };
         }
 
+        /// @brief Loads shader byte code from a path
+        /// @param path The path to load 
         ShaderBytecode(std::filesystem::path path);
     };
 
@@ -24,6 +29,7 @@ namespace GEM{
         BACK = 3
     };
 
+    /// @brief The description used to create graphics pipelines
     struct GEM_API GraphicsPipelineDescription
     {
         std::wstring name;
@@ -50,6 +56,7 @@ namespace GEM{
         bool wireframe = false;
     };
 
+    /// @brief The class encapsulating graphics pipelines
     class GEM_API GraphicsPipeline{
     private:
         GraphicsPipeline() {};

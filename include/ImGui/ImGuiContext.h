@@ -8,7 +8,12 @@ namespace GEM {
     /// @brief Owns the Dear ImGui context and its Win32/D3D12 backends.
     class ImGuiContext {
     public:
+        /// @brief Used to manage ImGui
+        /// @param graphicsContext The context the ImGui should use
+        /// @param window The window imgui uses
         ImGuiContext(GraphicsContext& graphicsContext, HWND window);
+
+        /// @brief A deconstructor for the imgui
         ~ImGuiContext();
 
         ImGuiContext(const ImGuiContext&) = delete;

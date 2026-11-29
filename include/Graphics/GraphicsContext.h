@@ -9,44 +9,85 @@ namespace GEM{
         /// @brief Initialises the objects
         /// @param window The window being renderered too 
         GraphicsContext(Window* window);
+
         /// @brief This is needed since the fence needs to empty before the objects are destroyed.
         ~GraphicsContext();
 
+        /// @brief Handles DRED for when the device is removed
+        /// @note only triggers on a page fault
         void DeviceRemoved();
 
+        /// @brief Gets the dx12 device
+        /// @return A raw pointer to the dx12 device
         ID3D12Device* GetDevice() const {
             return mDevice.Get();
         }
 
+        /// @brief Gets the command queue
+        /// @return A raw pinter to the command queue
         ID3D12CommandQueue* GetCommandQueue() const {
             return mCommandQueue.Get();
         }
 
+        /// @brief Gets the command list
+        /// @return A raw pointer to the command list
         ID3D12GraphicsCommandList4* GetCommandList() const {
             return mCommandList.Get();
         }
 
+        /// @brief Gets the SRV heap
+        /// @return A raw pointer to the SRV heap
         ID3D12DescriptorHeap* GetSRVHeap() const {
             return mSRVHeap.Get();
         }
 
+        /// @brief Gets CPU handle ImGui uses in the SRV heap
+        /// @return THe handle
         D3D12_CPU_DESCRIPTOR_HANDLE GetImGuiSRVCPUHandle() const;
+
+        /// @brief Gets GPU handle ImGui uses in the SRV heap
+        /// @return THe handle
         D3D12_GPU_DESCRIPTOR_HANDLE GetImGuiSRVGPUHandle() const;
 
+        /// @brief Gets the swapchain the width
+        /// @return The width
         UINT GetWidth() const {
             return mWidth;
         }
 
+        /// @brief Gets the swapchain the height
+        /// @return The height
         UINT GetHeight() const {
             return mHeight;
         }
 
+        /// @brief Resizes the swap chain
+        /// @param width The new width
+        /// @param height The new height
         void Resize(UINT width, UINT height);
 
+        /// @brief Allocates a new SRV slot
+        /// @return The slot
         UINT AllocateSRVSlot();
+
+        /// @brief Gets the CPU SRV handle of a slot
+        /// @param slot the slot to get the handle of
+        /// @return The handle
         D3D12_CPU_DESCRIPTOR_HANDLE GetSRVCPUHandle(UINT slot) const;
+
+        /// @brief Gets the GPU SRV handle of a slot
+        /// @param slot the slot to get the handle of
+        /// @return The handle
         D3D12_GPU_DESCRIPTOR_HANDLE GetSRVGPUHandle(UINT slot) const;
+
+        /// @brief Gets the CPU UAV handle of a slot
+        /// @param slot the slot to get the handle of
+        /// @return The handle
         D3D12_CPU_DESCRIPTOR_HANDLE GetUAVCPUHandle(UINT slot) const;
+
+        /// @brief Gets the GPU UAV handle of a slot
+        /// @param slot the slot to get the handle of
+        /// @return The handle
         D3D12_GPU_DESCRIPTOR_HANDLE GetUAVGPUHandle(UINT slot) const;
 
     private:

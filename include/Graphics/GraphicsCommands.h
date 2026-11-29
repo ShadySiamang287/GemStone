@@ -25,6 +25,7 @@ namespace GEM {
         static void BeginFrame();
 
         /// @brief Gets the command list currently recording the frame.
+        /// @return A raw pointer to the command list
         static ID3D12GraphicsCommandList4* GetCommandList();
 
         /// @brief Ends the frame and presents
@@ -45,8 +46,16 @@ namespace GEM {
         /// @param firstInstance where the first instance is
         static void DrawIndexed(const int& indexCount, const int& instanceCount, const int& firstIndex, const int& firstVertex, const int& firstInstance);
 
+        /// @brief Dispatches a compute call
+        /// @param countX The number of X threads
+        /// @param countY The number of Y threads
+        /// @param countZ The number of Z threads
         static void DispatchCompute(const UINT& countX, const UINT& countY, const UINT& countZ);
 
+        /// @brief Dispatches a DXR ray call
+        /// @param shaderTable The shader table to use
+        /// @param width The width of the output image
+        /// @param height The height of the output image 
         static void DispatchRays(ShaderTable& shaderTable, UINT width, UINT height);
 
         /// @brief Binds the viewport
@@ -75,45 +84,108 @@ namespace GEM {
 
         /// @brief This binds pipeline to the current render pass
         /// @param pipeline The pipeline to bind
+        /// @note also binds the root signature
         static void BindGraphicsPipeline(GraphicsPipeline& pipeline);
 
+        /// @brief Binds a compute pipeline to the current render call
+        /// @param pipeline The pipeline to bind 
+        /// @note also binds the root signature
         static void BindComputePipeline(ComputePipeline& pipeline);
 
+        /// @brief Binds a Raytracing pipeline to the current render call
+        /// @param pipeline The pipeline to bind 
+        /// @note also binds the root signature
         static void BindRaytracingPipeline(RaytracingPipeline& pipeline);
 
+        /// @brief binds a graphics shader resource view
+        /// @param rootParameterIndex The root parameter index to bind to
+        /// @param descriptor The handle to bind
         static void BindSRV(UINT rootParameterIndex, D3D12_GPU_DESCRIPTOR_HANDLE descriptor);
 
+        /// @brief binds a compute shader resource view
+        /// @param rootParameterIndex The root parameter index to bind to
+        /// @param descriptor The handle to bind
         static void BindComputeSRV(UINT rootParameterIndex, D3D12_GPU_DESCRIPTOR_HANDLE descriptor);
 
+        /// @brief Binds a compute unordered access view
+        /// @param rootParameterIndex Th root paramter index to bind
+        /// @param address The address of the resource to bind
         static void BindUAV(UINT rootParameterIndex, D3D12_GPU_VIRTUAL_ADDRESS address);
+
+        /// @brief Binds a compute unordered access view
+        /// @param rootParameterIndex Th root paramter index to bind
+        /// @param descriptor The handle of the resource to bind
         static void BindUAV(UINT rootParameterIndex, D3D12_GPU_DESCRIPTOR_HANDLE descriptor);
 
-
+        /// @brief Binds a graphics constant bufer
+        /// @param index the root parameter index to bind to
+        /// @param address The address to bind
         static void SetGraphicsConstantBufferView(const UINT& index, D3D12_GPU_VIRTUAL_ADDRESS address);
 
+        /// @brief Binds a compute constant bufer
+        /// @param index the root parameter index to bind to
+        /// @param address The address to bind
         static void SetComputeConstantBufferView(const UINT& index, D3D12_GPU_VIRTUAL_ADDRESS address);
 
+        /// @brief Transition a render targets resource state
+        /// @param renderTarget the target to transition
+        /// @param before the current state
+        /// @param after the desired state
         static void TransitionRTV(RenderTarget& renderTarget, D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
+        /// @brief Transition a depth targets resource state
+        /// @param depthTarget the target to transition
+        /// @param before the current state
+        /// @param after the desired state
         static void TransitionDSV(DepthTarget& depthTarget, D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
+        /// @brief Transition a buffers resource state
+        /// @param bufferTarget the target to transition
+        /// @param before the current state
+        /// @param after the desired state
         static void TransitionBuffer(GPUBuffer& bufferTarget, D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
+        /// @brief Clears a render targets image
+        /// @param renderTarget the target to clear
+        /// @param clearColour the colour to clear to
         static void ClearRenderTarget(RenderTarget& renderTarget,const float clearColour[4]);
 
+        /// @brief Used to clear the swap chain
+        /// @param clearColour the colour to clear to
         static void ClearSwapchainImage(const float clearColour[4]);
 
+        /// @brief Clears a depth stencil
+        /// @param depthTarget the target to clear
+        /// @param clearFlags Any flags to use 
+        /// @param depth the depth to clear things to
+        /// @param stencil A stencil mask
         static void ClearDepthStencil(DepthTarget& depthTarget, D3D12_CLEAR_FLAGS clearFlags = D3D12_CLEAR_FLAG_DEPTH, float depth = 1.0f, UINT8 stencil = 0);
 
+        /// @brief Binds render and depth targets
+        /// @param renderTargets a span of pointers to the render targets
+        /// @param depthTarget The depth target to bind
         static void BindRenderTargets(std::span<RenderTarget*> renderTargets = {}, DepthTarget* depthTarget = nullptr);
 
+        /// @brief Used to add labels to graphics debuggers
+        /// @param colour The colour of the label
+        /// @param string What the label should say
         static void BeginLabel(uint32_t colour, std::string string);
+
+        /// @brief Ends the previous label
         static void EndLabel();
 
+        /// @brief Copies data to a buffer
+        /// @param buffer the buffer to copy to
+        /// @param data The data to copy
+        /// @param size The amount of data
         static void CopyDataToBuffer(ID3D12Resource* buffer, void* data, size_t size);
 
+        /// @brief Rebuilds a BLAS
+        /// @param blas the BLAS to rebuild
         static void RebuildBLAS(BLAS& blas);
 
+        /// @brief Rebuilds a TLAS
+        /// @param tlas the TLAS to rebuild
         static void RebuildTLAS(TLAS& tlas);
 
     private:

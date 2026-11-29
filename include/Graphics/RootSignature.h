@@ -1,6 +1,7 @@
 #pragma once
 
 namespace GEM {
+    /// @brief The description of a root signature
     struct RootSignatureDesc{
         std::vector<D3D12_ROOT_PARAMETER> parameters;
         std::vector<D3D12_STATIC_SAMPLER_DESC> samplers;
@@ -8,13 +9,19 @@ namespace GEM {
         std::wstring name;
     };
 
+    /// @brief A class encapsulating all root signatures
     class RootSignature {
     public:
     
+    /// @brief Gets the underlying root signature
+    /// @return A raw pointer to the root signautre
     ID3D12RootSignature* Get() const {
         return mSignature.Get();
     }
 
+    /// @brief Gets the local args size
+    /// @return The size
+    /// @note used by DXR
     UINT GetLocalArgsSize() const {
         return mLocalArgsSize;
     }

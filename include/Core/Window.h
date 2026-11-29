@@ -12,10 +12,14 @@ class Window{
 		virtual HWND GetHandle() = 0;
 		#endif
 
+		/// @brief Gets the width of the window
+		/// @return The width
 		uint16_t GetWidth() const {
 			return mWidth;
 		}
 
+		/// @brief Gets the height of the window
+		/// @return The height
 		uint16_t GetHeight() const {
 			return mHeight;
 		}

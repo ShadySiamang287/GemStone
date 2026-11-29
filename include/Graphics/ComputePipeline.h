@@ -1,6 +1,7 @@
 #pragma once
 
 namespace GEM{
+    /// @brief The class encapsulating compute pipelines
     class GEM_API ComputePipeline {
     private:
         ComputePipeline() {};

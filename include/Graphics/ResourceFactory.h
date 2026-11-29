@@ -33,8 +33,16 @@ namespace GEM{
         /// @return A unique ptr to the the graphics pipeline
         static std::unique_ptr<GraphicsPipeline> CreateGraphicsPipeline(const GraphicsPipelineDescription& desc);
        
+        /// @brief Creates a new compute pipeline
+        /// @param rootSignature The root signature the pipeline uses
+        /// @param shaderModule The bytecode of the shader to use
+        /// @param name The debug name
+        /// @return A unique pointer to the compute pipeline
         static std::unique_ptr<ComputePipeline> CreateComputePipeline(std::shared_ptr<const RootSignature> rootSignature, ShaderBytecode shaderModule, std::wstring name);
 
+        /// @brief Creates a raytracing pipeline
+        /// @param desc The description of the pipeline
+        /// @return A unique pointer to the pipeline
         static std::unique_ptr<RaytracingPipeline> CreateRTPipeline(const RTPipelineDesc& desc);
 
         /// @brief This creates a root signature
@@ -53,6 +61,9 @@ namespace GEM{
         static std::unique_ptr<IndexBuffer> CreateIndexBuffer(std::span<uint32_t> indicies);
     
     
+        /// @brief Creates a new constant buffer
+        /// @tparam T The struct to base the buffer off of
+        /// @return A unique ptr to the constant buffer
         template <typename T>
         static std::unique_ptr<ConstantBuffer<T>> CreateConstantBuffer() {
             CHECK_CONTEXT(nullptr)
@@ -88,6 +99,11 @@ namespace GEM{
             return std::move(buffer);
         }
 
+        /// @brief Creates a new constant buffer
+        /// @tparam T The struct to base the buffer off of
+        /// @tparam Capacity The capctiy of the buffer
+        /// @param elements The intial contents
+        /// @return A unique pointer to the buffer
         template <typename T, size_t Capacity>
         static std::unique_ptr<StructuredBuffer<T, Capacity>>
         CreateStructuredBuffer(std::span<const T> elements) {
@@ -209,11 +225,33 @@ namespace GEM{
             return buffer;
         }
     
+        /// @brief Creates a new BLAS
+        /// @param primitive The primtive to make it from
+        /// @param name The debug name of the BLAS
+        /// @param opaque is the mesh opaque
+        /// @param startVertex The first vertex in the BLAS
+        /// @param vertexCount The number of verticies in the BLAS
+        /// @param startIndex The first index in the BLAS
+        /// @param indexCount The number of indices
+        /// @return A unique_ptr to the BLAS
         static std::unique_ptr<BLAS> CreateBLAS(const Primitive& primitive, std::wstring name, bool opaque, int startVertex, int vertexCount, int startIndex, int indexCount);
+        
+        /// @brief Creates the BLAS with procedural geometry
+        /// @param aabb The AABB to use
+        /// @param name The debug name of the BLAS
+        /// @param opaque Is the geometry opaque
+        /// @return A unique pointer to the procedural BLAS
+        /// @warning This is unfinished
         static std::unique_ptr<ProceduralBLAS> CreateProceduralBLAS(const D3D12_RAYTRACING_AABB& aabb, std::wstring name, bool opaque);
     
+        /// @brief Creates a new TLAS
+        /// @param maxInstances the maximum number of instances
+        /// @return A unique pointer to the TLAS
         static std::unique_ptr<TLAS> CreateTLAS(UINT maxInstances); 
 
+        /// @brief Creates a new shader table used by DXR
+        /// @param desc The description of the Shader Table
+        /// @return A unique pointer to the shader table
         static std::unique_ptr<ShaderTable> CreateShaderTable(const ShaderTableDesc& desc);
 
     private:
