@@ -23,8 +23,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install Doxygen
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y doxygen
+      - name: Install Doxygen and Graphviz
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y doxygen graphviz
 
       - name: Generate documentation
         run: |

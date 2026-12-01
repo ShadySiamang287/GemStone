@@ -9,6 +9,8 @@ class Window{
 		/// @brief gets the handle to the window that was created
 		/// @return the handle
 		#ifdef GEM_PLATFORM_WINDOWS
+		/// @brief Used by the Graphics context to bind it to a window
+		/// @return Gets the windows HWND handle
 		virtual HWND GetHandle() = 0;
 		#endif
 

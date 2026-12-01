@@ -5,6 +5,7 @@
 #include "Graphics/GPUResource.h"
 
 /// @defgroup Raytracing
+/// @brief The classes used Raytracing
 
 namespace GEM{
     /// @brief An assocation between local root signatures and exproted names

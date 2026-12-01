@@ -1,31 +1,158 @@
-# Doxygen configuration for the public GemStone engine API.
+# Doxyfile for the GemStone engine (Doxygen 1.15.x)
+#
+# Run from the repository root:   doxygen Doxyfile
+# Any option not listed here keeps its Doxygen default. To see every option
+# with its documentation, generate a full template with:   doxygen -g Doxyfile.full
+# After upgrading Doxygen, refresh this file with:         doxygen -u Doxyfile
 
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+DOXYFILE_ENCODING      = UTF-8
 PROJECT_NAME           = "GemStone Engine"
 PROJECT_NUMBER         = 0.1.0
-PROJECT_BRIEF          = "A DirectX 12 test engine."
-
+PROJECT_BRIEF          = "A DirectX 12 engine using Slang shaders."
 OUTPUT_DIRECTORY       = build/docs
 CREATE_SUBDIRS         = NO
-OUTPUT_LANGUAGE        = English
+FULL_PATH_NAMES        = YES
+# Show headers as users include them (#include <GemStone/Foo.h>) rather than
+# as repo paths. Adjust if your include folder layout differs.
+STRIP_FROM_PATH        = include
+STRIP_FROM_INC_PATH    = include
 
-INPUT                  = README.md include
-FILE_PATTERNS          = *.h *.hpp *.md
-RECURSIVE              = YES
-EXCLUDE_PATTERNS       = */build/* */.git/*
-USE_MDFILE_AS_MAINPAGE = README.md
+#---------------------------------------------------------------------------
+# Comment parsing and language
+#---------------------------------------------------------------------------
+# First sentence of a /** ... */ comment becomes the brief description.
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+BUILTIN_STL_SUPPORT    = YES
+# Uncomment to document Slang/HLSL files with C++-style comments.
+# EXTENSION_MAPPING    = slang=C++ hlsl=C++
 
-GENERATE_HTML          = YES
-GENERATE_LATEX         = NO
-GENERATE_TREEVIEW      = YES
+#---------------------------------------------------------------------------
+# What to extract
+#---------------------------------------------------------------------------
+# EXTRACT_ALL = NO means undocumented symbols are reported by
+# WARN_IF_UNDOCUMENTED below, giving you a to-do list. Temporarily set to YES
+# if you want undocumented symbols to appear in the HTML while you work.
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_PACKAGE        = NO
+EXTRACT_STATIC         = NO
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_ANON_NSPACES   = NO
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_FRIEND_COMPOUNDS  = NO
+INTERNAL_DOCS          = NO
+# Windows-friendly: treat Foo.h and foo.h as the same file.
+CASE_SENSE_NAMES       = NO
+SHOW_INCLUDE_FILES     = YES
+SORT_MEMBER_DOCS       = NO
+SORT_BRIEF_DOCS        = NO
+GENERATE_TODOLIST      = YES
+GENERATE_BUGLIST       = YES
+GENERATE_DEPRECATEDLIST= YES
+SHOW_FILES             = YES
+SHOW_NAMESPACES        = YES
 
-# The initial public headers are not yet fully annotated. Extract their API
-# declarations now, while keeping undocumented-member warnings quiet until
-# documentation comments are added incrementally.
-EXTRACT_ALL            = YES
-WARN_IF_UNDOCUMENTED   = YES
-WARN_NO_PARAMDOC       = YES   # also flags functions with undocumented parameters
-WARN_IF_DOC_ERROR      = YES
-WARN_LOGFILE           = doxygen_warnings.txt
-
-HAVE_DOT               = NO
+#---------------------------------------------------------------------------
+# Warnings
+#---------------------------------------------------------------------------
 QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_UNDOC_ENUM_VAL = YES
+# Change to FAIL_ON_WARNINGS in CI once the warning count reaches zero.
+WARN_AS_ERROR          = NO
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           = build/docs/doxygen_warnings.txt
+
+#---------------------------------------------------------------------------
+# Input
+#---------------------------------------------------------------------------
+INPUT                  = README.md include docs
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h \
+                         *.hpp \
+                         *.md \
+                         *.dox
+RECURSIVE              = YES
+EXCLUDE                =
+EXCLUDE_PATTERNS       = */build/* \
+                         */.git/* \
+                         */detail/* \
+                         */internal/*
+USE_MDFILE_AS_MAINPAGE = README.md
+# Code used by \snippet / \include, and images used by \image.
+EXAMPLE_PATH           = examples
+EXAMPLE_RECURSIVE      = YES
+IMAGE_PATH             = docs/images
+
+#---------------------------------------------------------------------------
+# Source browsing
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+REFERENCED_BY_RELATION = NO
+REFERENCES_RELATION    = NO
+ALPHABETICAL_INDEX     = YES
+
+#---------------------------------------------------------------------------
+# Preprocessor (important for DLL export macros)
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = include
+# Replace GEMSTONE_API with the real name of your export macro. Defining it
+# as empty stops __declspec(dllexport/dllimport) confusing the parser.
+PREDEFINED             = GEMSTONE_API= \
+                         GEM_PLATFORM_WINDOWS
+
+#---------------------------------------------------------------------------
+# HTML output
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+SEARCHENGINE           = YES
+
+#---------------------------------------------------------------------------
+# Other outputs (off)
+#---------------------------------------------------------------------------
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+
+#---------------------------------------------------------------------------
+# Graphs (requires Graphviz; if it is missing, graphs are skipped)
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_CLEANUP            = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+GROUP_GRAPHS           = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+GRAPHICAL_HIERARCHY    = YES
+DIRECTORY_GRAPH        = YES
+UML_LOOK               = NO
+TEMPLATE_RELATIONS     = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
