@@ -12,6 +12,7 @@ namespace GEM{
 
     /// @brief A class used to manager render targets
     /// @note The renderer automaticlaly makes this
+    /// @ingroup Rendering
     class GEM_API RenderTargetManager {
     public:
         /// @brief The constructor to be used
@@ -43,6 +44,7 @@ namespace GEM{
         /// @param clearColour The clear colour to use (defaults to black)
         /// @param scale The percentage of the swapchain the render target should be (defualts to 1)
         /// @return A reference to the render target
+        /// @ingroup Images
         RenderTarget& CreateRenderTarget(
             std::wstring name,
             DXGI_FORMAT format,
@@ -56,6 +58,7 @@ namespace GEM{
         /// @param width The intial width of the image
         /// @param height The initial height of image
         /// @return A reference to the depth target
+        /// @ingroup Images
         DepthTarget& CreateDepthTarget(std::wstring name, UINT width, UINT height);
 
         /// @brief Gets a render target from the name

@@ -6,12 +6,16 @@
 
 #include "Renderer/RenderPasses/RenderPass.h"
 
+/// @defgroup Rendering
+/// @brief All the classes related to rendering
+
 namespace GEM{
     class GraphicsContext;
     class ImGuiContext;
     class Scene;
 
     /// @brief The renderer that gets used for each frame
+    /// @ingroup Rendering
     class GEM_API Renderer{
     public:
         /// @brief Used to construct the renderer

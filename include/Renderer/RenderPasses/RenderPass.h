@@ -5,6 +5,7 @@
 
 namespace GEM{
     /// @brief An abstract class used to encapsulate a render pass
+    /// @ingroup Rendering
     class GEM_API RenderPass{
     public:
         /// @brief A virtual deconstructor for the render passes

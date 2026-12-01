@@ -4,6 +4,7 @@
 
 namespace GEM{
     /// @brief This class encapsulates the DirectX12 objects 
+    /// @ingroup Core
     class GEM_API GraphicsContext{
     public:
         /// @brief Initialises the objects

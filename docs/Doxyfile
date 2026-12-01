@@ -11,7 +11,7 @@
 DOXYFILE_ENCODING      = UTF-8
 PROJECT_NAME           = "GemStone Engine"
 PROJECT_NUMBER         = 0.1.0
-PROJECT_BRIEF          = "A DirectX 12 engine using Slang shaders."
+PROJECT_BRIEF          = "A DirectX 12 engine using HLSL shaders."
 OUTPUT_DIRECTORY       = build/docs
 CREATE_SUBDIRS         = NO
 FULL_PATH_NAMES        = YES

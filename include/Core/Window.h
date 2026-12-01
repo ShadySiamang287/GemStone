@@ -1,7 +1,12 @@
 #pragma once
 
 namespace GEM {
+
+/// @defgroup core
+/// @details The core parts of the Gemstone API
+
 /// @brief this class encapsulates the win32 window
+/// @ingroup core
 class Window{
 	public:
 		Window() = default;

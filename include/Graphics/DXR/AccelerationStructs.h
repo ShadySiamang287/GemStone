@@ -6,6 +6,7 @@
 namespace GEM{
     /// @brief The class encapsulating BLAS
     /// @ingroup Raytracing
+    /// @ingroup Resources
     class GEM_API BLAS : public GPUResource{
     protected:
         BLAS() {}
@@ -36,6 +37,7 @@ namespace GEM{
 
     /// @brief The class encapsulating a TLAS
     /// @ingroup Raytracing
+    /// @ingroup Resources
     class GEM_API TLAS : public GPUResource{
     public:
         ~TLAS();

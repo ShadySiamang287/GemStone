@@ -1,6 +1,20 @@
 #pragma once
+
+/// @defgroup Resources GPU Resources
+/// @brief All the classes and functions related 
+/// @details These classes all inherit from GPU Resource which owns the underlying allocation
+
+/// @defgroup Images
+/// @ingroup Resources
+/// @details All the resources that stores images
+
+/// @defgroup Buffers
+/// @ingroup Resources
+/// @details All the types of buffers
+
 namespace GEM{
     /// @brief The fundamental gpu resource without any type
+    /// @ingroup Resources
     class GPUResource{
     public:
         /// @brief Gets the underlyings resource of the D3D12MA allocator
@@ -25,6 +39,8 @@ namespace GEM{
     };
 
     /// @brief A generic type of buffer
+    /// @ingroup Resources
+    /// @ingroup Buffers
     class GPUBuffer : public GPUResource{
     public:
         /// @brief  Gets the size of a buffer
@@ -37,6 +53,8 @@ namespace GEM{
     };
 
     /// @brief A vertex buffer
+    /// @ingroup Resources
+    /// @ingroup Buffers
     class VertexBuffer : public GPUBuffer{
     public:
         /// @brief Returns the view of the vertex buffer
@@ -59,6 +77,8 @@ namespace GEM{
     };
 
     /// @brief The index buffer
+    /// @ingroup Resources
+    /// @ingroup Buffers
     class IndexBuffer : public GPUBuffer {
     public:
         /// @brief Returns the view of the index buffer
@@ -81,6 +101,8 @@ namespace GEM{
     };
 
     /// @brief An image texture
+    /// @ingroup Images
+    /// @ingroup Resources
     class GPUTexture : public GPUResource {
     public:
         /// @brief Gets the resource descrirption
@@ -145,6 +167,8 @@ namespace GEM{
     };
 
     /// @brief A render target
+    /// @ingroup Images
+    /// @ingroup Resources
     class RenderTarget : public GPUTexture {
     public:
         /// @brief Gets the RTV handle for the texture
@@ -152,7 +176,6 @@ namespace GEM{
         D3D12_CPU_DESCRIPTOR_HANDLE GetRTV() const {
             return mRTV;
         }
-
 
     private:
         D3D12_CPU_DESCRIPTOR_HANDLE mRTV{};
@@ -166,6 +189,7 @@ namespace GEM{
     };
 
     /// @brief A depth stencil target 
+    /// @ingroup Images
     class DepthTarget : public GPUTexture {
     public:
         /// @brief Gets the depth stencil handle
@@ -185,6 +209,8 @@ namespace GEM{
 
     /// @brief A constant buffer
     /// @tparam T The struct used to define the size of the buffer
+    /// @ingroup Resources
+    /// @ingroup Buffers
     template <typename T>
     class ConstantBuffer : public GPUBuffer {
         static_assert(sizeof(T) < (64 * 1024));
@@ -212,6 +238,8 @@ namespace GEM{
     /// @brief A structured buffer
     /// @tparam T The type of the data to store
     /// @tparam Capacity The maximum capacity of the buffer
+    /// @ingroup Resources
+    /// @ingroup Buffers
     template <typename T, size_t Capacity>
     class StructuredBuffer : public GPUBuffer{
     public:

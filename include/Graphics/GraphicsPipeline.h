@@ -3,7 +3,10 @@
 namespace GEM{
     class RootSignature;
 
+    /// @defgroup Graphics
+
     /// @brief A class encapsulating loaded shader bytecode
+    /// @ingroup Graphics
     struct GEM_API ShaderBytecode
     {
         std::vector<std::uint8_t> data;
@@ -23,6 +26,8 @@ namespace GEM{
         ShaderBytecode(std::filesystem::path path);
     };
 
+    /// @brief Which faces to cull
+    /// @ingroup Graphics
     enum class FaceCulling {
         NONE = 1,
         FRONT = 2,
@@ -30,6 +35,7 @@ namespace GEM{
     };
 
     /// @brief The description used to create graphics pipelines
+    /// @ingroup Graphics
     struct GEM_API GraphicsPipelineDescription
     {
         std::wstring name;
@@ -57,6 +63,7 @@ namespace GEM{
     };
 
     /// @brief The class encapsulating graphics pipelines
+    /// @ingroup Graphics
     class GEM_API GraphicsPipeline{
     private:
         GraphicsPipeline() {};
