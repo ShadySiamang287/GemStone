@@ -77,7 +77,7 @@ WARN_LOGFILE           = build/docs/doxygen_warnings.txt
 #---------------------------------------------------------------------------
 # Input
 #---------------------------------------------------------------------------
-INPUT                  = README.md include docs
+INPUT                  = include docs
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h \
                          *.hpp \
@@ -89,7 +89,7 @@ EXCLUDE_PATTERNS       = */build/* \
                          */.git/* \
                          */detail/* \
                          */internal/*
-USE_MDFILE_AS_MAINPAGE = README.md
+USE_MDFILE_AS_MAINPAGE = docs/index.md
 # Code used by \snippet / \include, and images used by \image.
 EXAMPLE_PATH           = examples
 EXAMPLE_RECURSIVE      = YES
