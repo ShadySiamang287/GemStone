@@ -58,6 +58,7 @@ namespace GEM {
         /// @param shaderTable The shader table to use
         /// @param width The width of the output image
         /// @param height The height of the output image 
+        /// @ingroup Raytracing
         static void DispatchRays(ShaderTable& shaderTable, UINT width, UINT height);
 
         /// @}
@@ -202,10 +203,12 @@ namespace GEM {
 
         /// @brief Rebuilds a BLAS
         /// @param blas the BLAS to rebuild
+        /// @ingroup Raytracing
         static void RebuildBLAS(BLAS& blas);
 
         /// @brief Rebuilds a TLAS
         /// @param tlas the TLAS to rebuild
+        /// @ingroup Raytracing
         static void RebuildTLAS(TLAS& tlas);
 
         /// @}

@@ -4,14 +4,18 @@
 #include "Graphics/RootSignature.h"
 #include "Graphics/GPUResource.h"
 
+/// @defgroup Raytracing
+
 namespace GEM{
     /// @brief An assocation between local root signatures and exproted names
+    /// @ingroup Raytracing
     struct LocalRootSigAssociation{
         std::shared_ptr<RootSignature> rootSignature;
         std::vector<std::wstring> exports;
     };
     
     /// @brief The description of raytacing pipelines
+    /// @ingroup Raytracing
     struct RTPipelineDesc{
         std::vector<ShaderBytecode> libraryBytecodes;
         std::vector<D3D12_HIT_GROUP_DESC> hitGroups;
@@ -23,6 +27,7 @@ namespace GEM{
     // uhh i have no idea what needs to go in here );
     #define MAX_ATMOS = 5
     /// @brief The largest payload size used by DXR
+    /// @ingroup Raytracing
     struct HitPayload{
         float tHit;
         UINT instanceID;
@@ -33,6 +38,7 @@ namespace GEM{
     };
 
     /// @brief A class encapsulating raytracing pipelines
+    /// @ingroup Raytracing
     class RaytracingPipeline{
     private:
         RaytracingPipeline() {}
@@ -46,12 +52,14 @@ namespace GEM{
     };
 
     /// @brief A description of shader recoreds
+    /// @ingroup Raytracing
     struct ShaderRecordDesc{
         std::wstring exportName;
         std::vector<uint8_t> localArgs;
     };
     
     /// @brief A struct used to create the shader tables
+    /// @ingroup Raytracing
     struct TableLayout { 
         UINT offset = 0;
         UINT size = 0;
@@ -60,6 +68,7 @@ namespace GEM{
     };
 
     /// @brief The description of shader tables
+    /// @ingroup Raytracing
     struct ShaderTableDesc{
         RaytracingPipeline* pipeline;
         ShaderRecordDesc rayGen;
@@ -68,6 +77,7 @@ namespace GEM{
     };
 
     /// @brief a class encapsulation shader tables
+    /// @ingroup Raytracing
     class ShaderTable : public GPUBuffer{
     public:
         /// @brief Used to bind local and global root signatures

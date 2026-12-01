@@ -53,6 +53,7 @@ namespace GEM{
         /// @brief Creates a raytracing pipeline
         /// @param desc The description of the pipeline
         /// @return A unique pointer to the pipeline
+        /// @ingroup Raytracing
         static std::unique_ptr<RaytracingPipeline> CreateRTPipeline(const RTPipelineDesc& desc);
 
         /// @brief This creates a root signature
@@ -249,6 +250,7 @@ namespace GEM{
         /// @param startIndex The first index in the BLAS
         /// @param indexCount The number of indices
         /// @return A unique_ptr to the BLAS
+        /// @ingroup Raytracing
         static std::unique_ptr<BLAS> CreateBLAS(const Primitive& primitive, std::wstring name, bool opaque, int startVertex, int vertexCount, int startIndex, int indexCount);
         
         /// @brief Creates the BLAS with procedural geometry
@@ -257,16 +259,19 @@ namespace GEM{
         /// @param opaque Is the geometry opaque
         /// @return A unique pointer to the procedural BLAS
         /// @warning This is unfinished
+        /// @ingroup Raytracing
         static std::unique_ptr<ProceduralBLAS> CreateProceduralBLAS(const D3D12_RAYTRACING_AABB& aabb, std::wstring name, bool opaque);
     
         /// @brief Creates a new TLAS
         /// @param maxInstances the maximum number of instances
         /// @return A unique pointer to the TLAS
+        /// @ingroup Raytracing
         static std::unique_ptr<TLAS> CreateTLAS(UINT maxInstances); 
 
         /// @brief Creates a new shader table used by DXR
         /// @param desc The description of the Shader Table
         /// @return A unique pointer to the shader table
+        /// @ingroup Raytracing
         static std::unique_ptr<ShaderTable> CreateShaderTable(const ShaderTableDesc& desc);
 
     private:
