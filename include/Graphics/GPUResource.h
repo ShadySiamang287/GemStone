@@ -119,11 +119,25 @@ namespace GEM{
             return mUAVGPU;
         }
 
+        /// @brief Gets the CPU handle for the texture
+        /// @return The handle
+        D3D12_CPU_DESCRIPTOR_HANDLE GetSRVCPU() const {
+            return mSRVCPU;
+        }
+
+        /// @brief Gets the GPU handle for the texture
+        /// @return The handle
+        D3D12_GPU_DESCRIPTOR_HANDLE GetSRV() const {
+            return mSRVGPU;
+        }
+
     protected:
         D3D12_RESOURCE_DESC mDescription{};
         D3D12_RESOURCE_STATES mState = D3D12_RESOURCE_STATE_COMMON;
         D3D12_GPU_DESCRIPTOR_HANDLE mUAVGPU{};
         D3D12_CPU_DESCRIPTOR_HANDLE mUAVCPU{};
+        D3D12_CPU_DESCRIPTOR_HANDLE mSRVCPU{};
+        D3D12_GPU_DESCRIPTOR_HANDLE mSRVGPU{};
 
         friend class ResourceFactory;
         friend class RenderTargetManager;
@@ -139,22 +153,9 @@ namespace GEM{
             return mRTV;
         }
 
-        /// @brief Gets the CPU handle for the texture
-        /// @return The handle
-        D3D12_CPU_DESCRIPTOR_HANDLE GetSRVCPU() const {
-            return mSRVCPU;
-        }
-
-        /// @brief Gets the GPU handle for the texture
-        /// @return The handle
-        D3D12_GPU_DESCRIPTOR_HANDLE GetSRV() const {
-            return mSRVGPU;
-        }
 
     private:
         D3D12_CPU_DESCRIPTOR_HANDLE mRTV{};
-        D3D12_CPU_DESCRIPTOR_HANDLE mSRVCPU{};
-        D3D12_GPU_DESCRIPTOR_HANDLE mSRVGPU{};
 
         D3D12_CLEAR_VALUE mClearValue{};
 
@@ -173,22 +174,8 @@ namespace GEM{
             return mDSV;
         }
 
-        /// @brief Gets the CPU handle for the texture
-        /// @return The handle
-        D3D12_CPU_DESCRIPTOR_HANDLE GetSRVCPU() const {
-            return mSRVCPU;
-        }
-
-        /// @brief Gets the GPU handle for the texture
-        /// @return The handle
-        D3D12_GPU_DESCRIPTOR_HANDLE GetSRV() const {
-            return mSRVGPU;
-        }
-
     private:
         D3D12_CPU_DESCRIPTOR_HANDLE mDSV{};
-        D3D12_CPU_DESCRIPTOR_HANDLE mSRVCPU{};
-        D3D12_GPU_DESCRIPTOR_HANDLE mSRVGPU{};
 
         D3D12_CLEAR_VALUE mClearValue{};
 

@@ -20,6 +20,16 @@
 namespace GEM{
     class GraphicsContext;
 
+    /// @brief The information to create an image texture
+    struct ImageCreateInfo{
+        std::wstring debugName;
+        void* data;
+        std::uint16_t width;
+        std::uint16_t height;
+        std::uint8_t mipLevels = 1;
+        DXGI_FORMAT imageFormat;
+    };
+
     /// @brief This is the resource factory used to create graphics objects
     /// @note This all use the graphics context under the hood
     class GEM_API ResourceFactory{
@@ -225,6 +235,11 @@ namespace GEM{
             return buffer;
         }
     
+        /// @brief Creates an image texture from a loaded bytes
+        /// @param desc The creation information of the texture
+        /// @return A unique pointer to the texture
+        static std::unique_ptr<GPUTexture> CreateImageTexture(const ImageCreateInfo& desc);
+
         /// @brief Creates a new BLAS
         /// @param primitive The primtive to make it from
         /// @param name The debug name of the BLAS

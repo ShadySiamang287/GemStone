@@ -465,6 +465,126 @@ std::unique_ptr<IndexBuffer> ResourceFactory::CreateIndexBuffer(std::span<uint32
 	return buffer;
 }
 
+// Only used once 
+static UINT BytesPerPixel(DXGI_FORMAT format) {
+    switch (format) {
+    case DXGI_FORMAT_R8_UNORM:
+        return 1;
+    case DXGI_FORMAT_R8G8_UNORM:
+    case DXGI_FORMAT_R16_FLOAT:
+        return 2;
+    case DXGI_FORMAT_R8G8B8A8_UNORM:
+    case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
+    case DXGI_FORMAT_B8G8R8A8_UNORM:
+    case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
+    case DXGI_FORMAT_R32_FLOAT:
+        return 4;
+    case DXGI_FORMAT_R16G16B16A16_FLOAT:
+        return 8;
+    case DXGI_FORMAT_R32G32B32A32_FLOAT:
+        return 16;
+    default:
+        return 0;
+    }
+}
+
+std::unique_ptr<GPUTexture> ResourceFactory::CreateImageTexture(const ImageCreateInfo& desc) {
+	CHECK_CONTEXT(nullptr)
+
+	const UINT bpp = BytesPerPixel(desc.imageFormat);
+	if (!desc.data || desc.width == 0 || desc.height == 0 ||
+		desc.mipLevels == 0 || desc.imageFormat == DXGI_FORMAT_UNKNOWN) {
+		return nullptr;
+	}
+
+	auto texture = std::make_unique<GPUTexture>();
+	texture->mDescription = CD3DX12_RESOURCE_DESC::Tex2D(desc.imageFormat, desc.width, desc.height, 1, desc.mipLevels);
+
+    D3D12MA::ALLOCATION_DESC textureAllocDesc = {};
+    textureAllocDesc.HeapType = D3D12_HEAP_TYPE_DEFAULT;
+
+	THROW_IF_FAILED(sContextPtr->mAllocator->CreateResource(
+        &textureAllocDesc,
+        &texture->mDescription,
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        nullptr,
+        &texture->mAllocation,
+        IID_NULL, nullptr)
+	)
+    
+    texture->mState = D3D12_RESOURCE_STATE_COPY_DEST;
+    texture->mAllocation->SetName(desc.debugName.c_str());
+    texture->GetResource()->SetName(desc.debugName.c_str());
+
+	const UINT64 uploadSize = GetRequiredIntermediateSize(
+	texture->GetResource(), 0, desc.mipLevels);
+
+    D3D12MA::ALLOCATION_DESC uploadAllocDesc = {};
+    uploadAllocDesc.HeapType = D3D12_HEAP_TYPE_UPLOAD;
+    const auto uploadDesc = CD3DX12_RESOURCE_DESC::Buffer(uploadSize);
+
+    Microsoft::WRL::ComPtr<D3D12MA::Allocation> upload;
+
+	THROW_IF_FAILED(sContextPtr->mAllocator->CreateResource(
+        &uploadAllocDesc,
+        &uploadDesc,
+        D3D12_RESOURCE_STATE_GENERIC_READ,
+        nullptr,
+        &upload,
+        IID_NULL, nullptr)
+	)
+
+	upload->GetResource()->SetName((desc.debugName + L" (upload)").c_str());
+
+	// Handle the mip subresources
+    std::vector<D3D12_SUBRESOURCE_DATA> subresources(desc.mipLevels);
+    const auto* src = static_cast<const std::uint8_t*>(desc.data);
+    UINT mipW = desc.width;
+    UINT mipH = desc.height;
+
+    for (UINT mip = 0; mip < desc.mipLevels; ++mip) {
+        subresources[mip].pData      = src;
+        subresources[mip].RowPitch   = static_cast<LONG_PTR>(mipW) * bpp;
+        subresources[mip].SlicePitch = subresources[mip].RowPitch * mipH;
+
+        src += subresources[mip].SlicePitch;
+        mipW = std::max(1u, mipW / 2);
+        mipH = std::max(1u, mipH / 2);
+    }
+	//Copy the image
+    GraphicsCommands::ExecuteImmediate([&](ID3D12GraphicsCommandList4* cmd) {
+        UpdateSubresources(cmd,
+                           texture->GetResource(),
+                           upload->GetResource(),
+                           0, 0,
+                           desc.mipLevels,
+                           subresources.data());
+
+        const auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+            texture->GetResource(),
+            D3D12_RESOURCE_STATE_COPY_DEST,
+            D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+        cmd->ResourceBarrier(1, &barrier);
+    });
+    texture->mState = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
+
+	const UINT slot = sContextPtr->AllocateSRVSlot();
+    texture->mSRVCPU = sContextPtr->GetSRVCPUHandle(slot);
+    texture->mSRVGPU = sContextPtr->GetSRVGPUHandle(slot);
+
+    D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = {};
+    srvDesc.Format = desc.imageFormat;
+    srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
+    srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
+    srvDesc.Texture2D.MostDetailedMip = 0;
+    srvDesc.Texture2D.MipLevels = desc.mipLevels;
+
+    sContextPtr->GetDevice()->CreateShaderResourceView(texture->GetResource(), &srvDesc, texture->mSRVCPU);
+
+    // upload / subresources go out of scope here; safe because ExecuteImmediate waited
+    return texture;
+}
+
 std::unique_ptr<BLAS> ResourceFactory::CreateBLAS(const Primitive& primitive, std::wstring name, bool opaque, int startVertex, int vertexCount, int startIndex, int indexCount) {
 	CHECK_CONTEXT(nullptr)
 

@@ -30,7 +30,9 @@ namespace GEM {
 
         /// @brief Ends the frame and presents
         static void EndFrame();
-        
+
+        /// @name Dispatches
+        /// @{
         /// @brief Draws a mesh without indicies
         /// @param vertexCount the number of verticies
         /// @param instanceCount the number of instances to draw
@@ -57,6 +59,11 @@ namespace GEM {
         /// @param width The width of the output image
         /// @param height The height of the output image 
         static void DispatchRays(ShaderTable& shaderTable, UINT width, UINT height);
+
+        /// @}
+
+        /// @name Resource binding
+        /// @{
 
         /// @brief Binds the viewport
         /// @param x1 intial X
@@ -127,6 +134,16 @@ namespace GEM {
         /// @param address The address to bind
         static void SetComputeConstantBufferView(const UINT& index, D3D12_GPU_VIRTUAL_ADDRESS address);
 
+        /// @brief Binds render and depth targets
+        /// @param renderTargets a span of pointers to the render targets
+        /// @param depthTarget The depth target to bind
+        static void BindRenderTargets(std::span<RenderTarget*> renderTargets = {}, DepthTarget* depthTarget = nullptr);
+
+        /// @}
+
+        /// @name Resource Transitions
+        /// @{
+
         /// @brief Transition a render targets resource state
         /// @param renderTarget the target to transition
         /// @param before the current state
@@ -145,6 +162,11 @@ namespace GEM {
         /// @param after the desired state
         static void TransitionBuffer(GPUBuffer& bufferTarget, D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
+        /// @}
+
+        /// @name Resource clearing
+        /// @{
+
         /// @brief Clears a render targets image
         /// @param renderTarget the target to clear
         /// @param clearColour the colour to clear to
@@ -161,10 +183,10 @@ namespace GEM {
         /// @param stencil A stencil mask
         static void ClearDepthStencil(DepthTarget& depthTarget, D3D12_CLEAR_FLAGS clearFlags = D3D12_CLEAR_FLAG_DEPTH, float depth = 1.0f, UINT8 stencil = 0);
 
-        /// @brief Binds render and depth targets
-        /// @param renderTargets a span of pointers to the render targets
-        /// @param depthTarget The depth target to bind
-        static void BindRenderTargets(std::span<RenderTarget*> renderTargets = {}, DepthTarget* depthTarget = nullptr);
+        /// @}
+
+        /// @name Graphics Debugging tools
+        /// @{
 
         /// @brief Used to add labels to graphics debuggers
         /// @param colour The colour of the label
@@ -173,12 +195,10 @@ namespace GEM {
 
         /// @brief Ends the previous label
         static void EndLabel();
+        /// @}
 
-        /// @brief Copies data to a buffer
-        /// @param buffer the buffer to copy to
-        /// @param data The data to copy
-        /// @param size The amount of data
-        static void CopyDataToBuffer(ID3D12Resource* buffer, void* data, size_t size);
+        /// @name Raytracing acceleration structure rebuilding
+        /// @{
 
         /// @brief Rebuilds a BLAS
         /// @param blas the BLAS to rebuild
@@ -187,6 +207,14 @@ namespace GEM {
         /// @brief Rebuilds a TLAS
         /// @param tlas the TLAS to rebuild
         static void RebuildTLAS(TLAS& tlas);
+
+        /// @}
+
+        /// @brief Copies data to a buffer
+        /// @param buffer the buffer to copy to
+        /// @param data The data to copy
+        /// @param size The amount of data
+        static void CopyDataToBuffer(ID3D12Resource* buffer, void* data, size_t size);
 
     private:
         static GraphicsContext* sContextPtr;
