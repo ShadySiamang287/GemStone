@@ -15,7 +15,7 @@ PRIVATE
     _UNICODE
 )
 
-target_precompile_headers(GemstoneEngine PRIVATE ${Engine_SOURCE_DIR}/include/GemPCH.h)
+target_precompile_headers(GemstoneEngine PRIVATE ${Gemstone_SOURCE_DIR}/include/GemPCH.h)
 
 target_sources(GemstoneEngine PRIVATE
     src/Graphics/GraphicsContext.cpp
@@ -30,7 +30,7 @@ target_sources(GemstoneEngine PRIVATE
 )
 
 target_include_directories(GemstoneEngine
-    PUBLIC ${Engine_SOURCE_DIR}/include
+    PUBLIC ${Gemstone_SOURCE_DIR}/include
 )
 
 target_compile_features(GemstoneEngine 

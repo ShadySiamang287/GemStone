@@ -148,7 +148,7 @@ void Renderer::Render(Scene* scene) {
         pass->Render(*mRenderTargetsPtr.get(), models);
     }
 
-    scene->OnImGuiRenderer();
+    scene->OnImGuiRender();
     for (auto& pass : mRenderPasses){
         pass->OnImGuiRender();
     }
