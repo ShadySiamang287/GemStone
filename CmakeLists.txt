@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.28)
-project(Engine LANGUAGES CXX)
+project(Gemstone LANGUAGES CXX)
 
 include(cmake/Dependencies.cmake)
 include(cmake/dxc.cmake)
 
-add_library(Engine SHARED)
+add_library(GemstoneEngine SHARED)
 
-target_compile_definitions(Engine
+target_compile_definitions(GemstoneEngine
 PUBLIC 
     GEM_PLATFORM_WINDOWS
 PRIVATE
@@ -15,9 +15,9 @@ PRIVATE
     _UNICODE
 )
 
-target_precompile_headers(Engine PRIVATE ${Engine_SOURCE_DIR}/include/pch.h)
+target_precompile_headers(GemstoneEngine PRIVATE ${Engine_SOURCE_DIR}/include/pch.h)
 
-target_sources(Engine PRIVATE
+target_sources(GemstoneEngine PRIVATE
     src/Graphics/GraphicsContext.cpp
     src/Graphics/GraphicsCommands.cpp
     src/Graphics/GraphicsPipeline.cpp
@@ -33,12 +33,12 @@ target_include_directories(Engine
     PUBLIC ${Engine_SOURCE_DIR}/include
 )
 
-target_compile_features(Engine 
+target_compile_features(GemstoneEngine 
 PUBLIC 
     cxx_std_23
 )
 
-target_link_libraries(Engine
+target_link_libraries(GemstoneEngine
 PUBLIC
 #FetchContent dependencies
     DirectX-Headers
@@ -54,18 +54,18 @@ PRIVATE
 )
 
 add_custom_target(StageAgility
-COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:Engine>
+COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:GemstoneEngine>
 COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${AGILITY_CORE}" $<TARGET_FILE_DIR:Engine>
 VERBATIM)
 if(AGILITY_LAYERS)
     add_custom_command(TARGET StageAgility POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${AGILITY_LAYERS}" $<TARGET_FILE_DIR:Engine>
+            "${AGILITY_LAYERS}" $<TARGET_FILE_DIR:GemstoneEngine>
         VERBATIM
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:WinPixEventRuntime>
-            $<TARGET_FILE_DIR:Engine>
+            $<TARGET_FILE_DIR:GemstoneEngine>
             )
 endif()
 add_dependencies(Engine StageAgility)
