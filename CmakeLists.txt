@@ -68,4 +68,4 @@ if(AGILITY_LAYERS)
             $<TARGET_FILE_DIR:GemstoneEngine>
             )
 endif()
-add_dependencies(Engine StageAgility)
+add_dependencies(GemstoneEngine StageAgility)
