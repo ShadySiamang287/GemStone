@@ -29,7 +29,7 @@ target_sources(GemstoneEngine PRIVATE
     src/Graphics/DXR/RaytracingPipeline.cpp
 )
 
-target_include_directories(Engine
+target_include_directories(GemstoneEngine
     PUBLIC ${Engine_SOURCE_DIR}/include
 )
 
